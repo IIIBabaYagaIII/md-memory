@@ -1,0 +1,51 @@
+# Path to the Markdown vault (relative to this config file, or absolute).
+vault: ./examples/vault
+
+# Client access rules: remote clients cannot see notes with `privacy: private`.
+clients:
+  claude-desktop:
+    remote: true
+  claude-code:
+    remote: true
+  local-agent:
+    remote: false
+
+# Default remoteness for clients not listed above.
+default_remote: true
+
+# Optional frontmatter field schema validation.
+schema:
+  fields:
+    - type
+    - status
+    - tags
+    - privacy
+    - created
+    - updated
+  types:
+    - note
+    - guide
+    - decision
+    - meeting
+    - reference
+  statuses:
+    - draft
+    - active
+    - done
+    - archived
+  default_privacy: public
+
+# Optional git auto-commit after each write operation.
+git:
+  auto_commit: true
+
+# Default Markdown heading used by the `log` tool.
+log_section: Log
+
+# Directories skipped during vault indexing.
+ignore_dirs:
+  - .git
+  - .obsidian
+  - .trash
+  - .md-memory
+  - node_modules
